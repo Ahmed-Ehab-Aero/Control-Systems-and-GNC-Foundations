@@ -1,21 +1,24 @@
 # Control Systems and GNC Foundations (MATLAB)
 
-A structured implementation of modern state-space control theory, dynamical systems modeling, and feedback controller design in **MATLAB**, built as a technical foundation for **Flight Control Systems** and **Guidance, Navigation, and Control (GNC)**.
+A structured implementation of modern state-space control theory, aircraft dynamical modeling, and feedback controller design in **MATLAB**, built as an engineering foundation for **Flight Control Systems** and **Guidance, Navigation, and Control (GNC)**.
+
+**Primary Benchmark System:** Boeing 747 Longitudinal Dynamics (Cruise Trim at $40,000\text{ ft}$, Mach $0.8$).
 
 ## Repository Structure
 
-| Directory | Core Concepts Covered | Key MATLAB Functions |
+| Directory | Core Concepts Covered | Key MATLAB Functions & Tests |
 | :--- | :--- | :--- |
-| **`01_State_Space_and_Linearization`** | Continuous/discrete LTI state-space representation ($\dot{x} = Ax + Bu$), transfer function conversion, and Jacobian linearization around equilibrium points. | `ss`, `tf`, `ss2tf`, `jacobian` |
-| **`02_Stability_and_Eigenvalues`** | Eigenvalue/eigenvector analysis of system dynamics matrix $A$, phase portraits, damping characteristics, and time-domain response simulation. | `eig`, `ode45`, `lsim`, `step`, `initial` |
-| **`03_Controllability_and_Gramians`** | Reachability, Cayley-Hamilton theorem, Kalman's rank condition, Controllability Gramian, and Singular Value Decomposition (SVD) for actuator authority analysis. | `ctrb`, `rank`, `svd`, `gram` |
-| **`04_Pole_Placement_and_LQR`** | Full-state feedback design ($u = -Kx$), stabilizing unstable open-loop dynamics (Inverted Pendulum on a Cart), pole placement, and Linear Quadratic Regulator (LQR). | `place`, `acker`, `lqr` |
+| **`01_State_Space_and_Linearization`** | Linearized longitudinal LTI state-space representation ($\dot{x} = Ax + Bu$, $y = Cx + Du$) around steady-state cruise trim conditions. | `ss`, State-Space Formulation |
+| **`02_Stability_and_Eigenvalues`** | Stick-fixed open-loop stability analysis of system dynamics matrix $A$, natural flight modes (**Short-Period** & **Phugoid**), and complex $s$-plane mapping. | `eig`, `damp`, `plot` |
+| **`03_Controllability_and_Gramians`** | Reachability, Cayley-Hamilton theorem, Kalman's rank condition, **PBH (Popov-Belevitch-Hautus)** modal test, Controllability Gramian, and SVD for elevator actuator authority analysis. | `ctrb`, `rank`, `svd`, `gram` |
+| **`04_Pole_Placement_and_LQR`** | *(In Progress)* Full-state feedback design ($u = -Kx$), Stability Augmentation System (SAS) synthesis, pole placement, and Linear Quadratic Regulator (LQR). | `place`, `acker`, `lqr` |
+| **`05_UAV_Benchmark_Comparison`** | *(Planned)* Cross-platform scaling analysis comparing commercial transport dynamics against a fixed-wing UAV model using identical GNC verification pipelines. | Comparative Modal & Energy Metrics |
 
 ## Technical Objectives
-* Translate physical differential equations of mechanical and aerospace systems into clean, modular state-space models.
-* Evaluate open-loop stability and physical actuator limits before synthesizing feedback control laws.
-* Validate closed-loop performance, settling time, and control effort ($u$) under initial disturbances.
+- Translate aircraft aerodynamic stability derivatives into clean, modular state-space models.
+- Evaluate open-loop flight modes and physical elevator actuator limits before synthesizing feedback control laws.
+- Validate closed-loop damping, handling qualities, and control effort ($\delta_e$) under atmospheric disturbances.
 
 ## Tools & References
-* **Environment:** MATLAB (Control System Toolbox)
-* **Theoretical Reference:** Modern Control Theory & Prof. Steve Brunton’s *Control Bootcamp*
+- **Environment:** MATLAB (Control System Toolbox)
+- **Theoretical Reference:** Modern Control Theory, Flight Dynamics & Prof. Steve Brunton’s *Control Bootcamp*
